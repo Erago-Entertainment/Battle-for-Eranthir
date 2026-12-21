@@ -1,0 +1,1 @@
+var e=[`veryEasy`,`easy`,`medium`,`hard`,`veryHard`],t=[0,1,3,5,10,15,20,30,45,60];export{t as n,e as t};

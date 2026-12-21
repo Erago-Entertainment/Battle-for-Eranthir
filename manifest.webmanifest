@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Battle for Eranthir",
+  "short_name": "Battle for Eranthir",
+  "description": "Fantasy real-time strategy, custom maps and campaigns.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0a06",
+  "theme_color": "#0d0a06",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "crest-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "crest-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "crest-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Campaign Editor", "url": "./?studio", "icons": [{ "src": "crest-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,1 @@
+import{_ as e,g as t}from"./factions-BsKX0n7_.js";function n(t){return t.kind===`resource`&&(t.defId===`control_point`||e(t.defId)!==void 0)}function r(n){let r=n.kind===`resource`?e(n.defId):void 0;return r&&t[r].unitId}function i(t){let n=e(t);return n?`mercenary.${n}.site`:`battalions.controlPoint`}export{r as n,i as r,n as t};

@@ -1,0 +1,1 @@
+var e=[0,50,100];function t(t){return e.find(e=>e===t)??50}export{t as n,e as t};

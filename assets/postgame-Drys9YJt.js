@@ -1,0 +1,85 @@
+/* empty css              */import{Pr as e,T as t,V as n,g as r,h as i,m as a,s as o,v as s,y as c}from"./index-CJW_1sRb.js";import{a as l,i as u,r as d}from"./story-Cgm7b51F.js";import{recordAchievements as f}from"./achievements-CdzF1Bo_.js";import{r as p}from"./factions-BsKX0n7_.js";import{t as m}from"./score-D_GHv8iy.js";function h(h,g){let _=h.lastOutcome;if(!_)return h.navigate(`menu`),()=>void 0;let v=_,y=(e,t)=>v.mode===`campaign`?p.get(t)?.accent??o(e).hex:o(e).hex,b=v.snapshot.players.find(e=>e.id===v.localPlayerId),x=v.winnerTeam!==null&&b?.team===v.winnerTeam,S=v.game.story,C=S&&d(e).books.find(e=>e.key===S.campaignId),w=S&&C?C.campaign.missions.findIndex(e=>e.id===S.missionId):-1,T=C&&u(C,x?S?.missionId:void 0),E=x&&C&&T&&w>=0?C.campaign.missions[T.first]:void 0,D=!!(x&&C&&w>=0&&T?.first===C.campaign.missions.length),O=f(v,D),k=v.snapshot.players.some(e=>e.alive),A=x?`victory`:k?`defeat`:`draw`,j=`summary`,M=e(A===`victory`?`postgame.victory`:A===`defeat`?`postgame.defeat`:`postgame.draw`),N=e(A===`victory`?`postgame.subtitleWin`:A===`defeat`?`postgame.subtitleLose`:`postgame.subtitleDraw`),P=v.snapshot.players.find(e=>e.team===v.winnerTeam),F=[...v.snapshot.players].sort((e,t)=>m(t.stats)-m(e.stats));g.innerHTML=`
+    <section class="screen postgame-screen">
+      <div class="postgame-banner">
+        <p class="eyebrow">${e(`postgame.battleReport`)} · ${v.game.presetId?e(`menu.presets`):v.mode===`campaign`?e(`menu.campaign`):v.mode===`multiplayer`?e(`menu.multiplayer`):e(`menu.skirmish`)}</p>
+        <div class="postgame-result ${A===`defeat`?`defeat`:``}">${M}</div>
+        <p class="postgame-sub">${a(S||v.game.presetId?v.game.mapTitle??N:N)}</p>
+        <div class="postgame-meta">
+          <span>${e(`postgame.matchLength`,{time:r(v.snapshot.duration)})}</span>
+          <span>·</span>
+          <span>${P?`${e(`postgame.winner`)}: ${a(P.name)}`:e(`postgame.draw`)}</span>
+          <span>·</span>
+          <span>${e(`postgame.victoryCondition`,{condition:(v.snapshot.reason??v.game.victory)===`townhall`?e(`maps.rules.townHall`):e(`maps.rules.annihilation`)})}</span>
+        </div>
+      </div>
+      ${O.length?`<div class="war-earned" role="status">${n(`trophy`,20)} <strong>${e(`menu.achievements`)}</strong> ${O.map(a).join(` · `)}</div>`:``}
+      ${S?`<section class="panel war-ending">
+        <p class="eyebrow">${a(S.campaignTitle??e(`menu.campaign`))} · ${e(D?`story.complete`:`story.ending`)}</p>
+        ${x&&S.outro?`<p class="war-prose">${a(S.outro)}</p>`:``}
+        <div class="war-voice"></div>
+        ${T&&!T.persisted?`<p>${e(`story.progressError`)}</p>`:``}
+        <div class="war-orders">
+          ${x?`<span>${a(E?.title??``)}</span>`:`<button class="btn btn-primary" id="pg-retry">${n(`refresh`,14)} ${e(`story.retry`)}</button>`}
+          <button class="btn ${x?`btn-primary`:`btn-ghost`}" id="pg-campaign">${n(`campaign`,16)} ${e(E?`story.next`:`menu.campaign`)}</button>
+        </div></section>`:``}
+      <div class="postgame-layout">
+        <div>
+          <div class="postgame-tabs" id="pg-tabs">
+            ${[`summary`,`economy`,`military`,`tech`,`timeline`].map(t=>`<button class="postgame-tab ${t===j?`is-active`:``}" data-tab="${t}">${e(`postgame.${t===`summary`?`summary`:t===`timeline`?`timeline`:t}`)}</button>`).join(``)}
+          </div>
+          <div class="panel postgame-stats">
+            <div class="panel-head">${n(`codex`,16)}<h2>${e(`postgame.stats`)}</h2></div>
+            <div class="panel-body" id="pg-content"></div>
+          </div>
+        </div>
+        <aside class="col" style="gap:14px">
+          <div class="panel">
+            <div class="panel-head">${n(`crown`,16)}<h2>${e(`postgame.ranking`)}</h2></div>
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:8px">
+              ${F.map((e,t)=>`<div style="display:flex;align-items:center;gap:9px;padding:7px 8px;border:1px solid ${e.id===v.localPlayerId?`rgba(231,196,112,.4)`:`rgba(201,166,74,.12)`};background:rgba(0,0,0,.16)">
+                    <span style="font-family:var(--font-display);font-size:14px;color:${t===0?`var(--gold-bright)`:`var(--muted)`};width:18px">${t+1}</span>
+                    <span style="width:10px;height:10px;border-radius:50%;background:${y(e.color,e.faction)};border:1px solid rgba(255,255,255,.4)"></span>
+                    <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:${e.id===v.localPlayerId?`var(--gold-bright)`:`var(--parchment-dim)`}">${a(e.name)}</span>
+                    <span style="font-family:var(--font-display);font-size:12px;color:var(--parchment)">${i(m(e.stats))}</span>
+                  </div>`).join(``)}
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:9px">
+              <p class="small muted" style="margin:0">${e(`postgame.thanks`)}</p>
+              ${v.game.presetId?`<button class="btn btn-ghost" id="pg-presets">${e(`menu.presets`)}</button>`:``}
+              <button class="btn btn-primary" id="pg-rematch" ${S&&!x?`hidden`:``}>${n(`refresh`,15)} ${e(`postgame.rematch`)}</button>
+              <button class="btn btn-ghost" id="pg-menu">${n(`house`,15)} ${e(`postgame.mainMenu`)}</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>`;function I(){let t=s(`#pg-content`);if(c(`#pg-tabs [data-tab]`).forEach(e=>{e.classList.toggle(`is-active`,e.dataset.tab===j)}),j===`timeline`){t.innerHTML=`<div class="postgame-chart"><canvas id="pg-chart" width="1200" height="420"></canvas></div>`,R();return}if(j===`summary`){t.innerHTML=`<table class="table">
+        <thead><tr><th>${e(`postgame.player`)}</th><th>${e(`postgame.result`)}</th><th class="num">${e(`postgame.score`)}</th><th class="num">${e(`postgame.killsShort`)}</th><th class="num">${e(`postgame.lossesShort`)}</th><th class="num">${e(`postgame.techTier`)}</th></tr></thead>
+        <tbody>${F.map(t=>{let n=t.team===v.winnerTeam;return`<tr class="${t.id===v.localPlayerId?`is-you`:``}">
+              <td><span class="player-cell"><span class="dot" style="background:${y(t.color,t.faction)}"></span>${a(t.name)}${t.isAI?` <span class="chip" style="padding:0 4px">${e(`common.ai`)}</span>`:``}</span></td>
+              <td>${n?e(`postgame.victory`):t.alive?`—`:e(`postgame.defeat`)}</td>
+              <td class="num">${i(m(t.stats))}</td>
+              <td class="num">${i(t.stats.unitsKilled)}</td>
+              <td class="num">${i(t.stats.unitsLost)}</td>
+              <td class="num">${[`I`,`II`,`III`][Math.min(3,t.tier)-1]??t.tier}</td>
+            </tr>`}).join(``)}</tbody>
+      </table>`;return}let n=e=>F.reduce((t,n)=>t+Number(n.stats[e]??0),0);t.innerHTML=j===`economy`?`<div class="codex-stats">
+        ${L(e(`postgame.goldGathered`),i(n(`goldGathered`)))}
+        ${L(e(`postgame.unitsTrained`),i(n(`unitsTrained`)))}
+        ${L(e(`postgame.buildingsBuilt`),i(n(`buildingsBuilt`)))}
+        ${L(e(`postgame.buildingsLost`),i(n(`buildingsLost`)))}
+        ${L(e(`postgame.score`),i(F.reduce((e,t)=>e+m(t.stats),0)))}
+      </div>`:j===`military`?`<div class="codex-stats">
+        ${L(e(`postgame.unitsKilled`),i(n(`unitsKilled`)))}
+        ${L(e(`postgame.unitsLost`),i(n(`unitsLost`)))}
+        ${L(e(`postgame.unitsTrained`),i(n(`unitsTrained`)))}
+        ${L(e(`stats.damage`),i(n(`damageDealt`)))}
+        ${L(e(`postgame.buildingsLost`),i(n(`buildingsLost`)))}
+        ${L(e(`postgame.score`),i(F.reduce((e,t)=>e+m(t.stats),0)))}
+      </div>`:`<div class="codex-stats">
+        ${L(e(`postgame.upgradesResearched`),i(n(`upgradesResearched`)))}
+        ${L(e(`postgame.heroesLeveled`),i(n(`heroesLeveled`)))}
+        ${L(e(`postgame.techTier`),String(Math.max(...v.snapshot.players.map(e=>e.tier))))}
+        ${L(e(`stats.buildings`),i(n(`buildingsBuilt`)))}
+      </div>`}function L(e,t){return`<div class="stat-cell"><label>${e}</label><strong>${t}</strong></div>`}function R(){let e=s(`#pg-chart`);if(!e)return;let t=e.getContext(`2d`);if(!t)return;let n=Math.min(2,window.devicePixelRatio||1),i=e.getBoundingClientRect();e.width=Math.max(320,Math.floor(i.width*n)),e.height=Math.max(200,Math.floor(i.height*n));let a=e.width,o=e.height;t.clearRect(0,0,a,o);let c={l:46*n,r:16*n,t:18*n,b:28*n},l=Math.max(1,v.snapshot.duration*20),u=Math.max(10,...v.snapshot.players.flatMap(e=>e.stats.armyHistory.map(e=>e.supply)));t.strokeStyle=`rgba(201,166,74,0.12)`,t.fillStyle=`rgba(238,222,185,0.55)`,t.font=`${10*n}px Cinzel, serif`;for(let e=0;e<=4;e++){let r=c.t+(o-c.t-c.b)*e/4;t.beginPath(),t.moveTo(c.l,r),t.lineTo(a-c.r,r),t.stroke(),t.fillText(String(Math.round(u*(1-e/4))),8*n,r+3*n)}for(let e=0;e<=4;e++){let i=c.l+(a-c.l-c.r)*e/4;t.fillText(r(v.snapshot.duration*e/4),i-12*n,o-8*n)}for(let e of v.snapshot.players){let r=e.stats.armyHistory;r.length!==0&&(t.strokeStyle=y(e.color,e.faction),t.lineWidth=2*n,t.beginPath(),r.forEach((e,n)=>{let r=c.l+e.tick/l*(a-c.l-c.r),i=c.t+(1-e.supply/u)*(o-c.t-c.b);n===0?t.moveTo(r,i):t.lineTo(r,i)}),t.stroke())}}c(`#pg-tabs [data-tab]`).forEach(e=>{e.addEventListener(`click`,()=>{j=e.dataset.tab,t.click(),I()})});let z=S&&x?l(s(`.war-voice`,g),S.outro??``,S.outroVoice):void 0;g.querySelector(`#pg-campaign`)?.addEventListener(`click`,()=>{S&&(h.campaignDraft={campaignId:S.campaignId}),h.navigate(`campaign`)}),g.querySelector(`#pg-presets`)?.addEventListener(`click`,()=>void h.navigate(`presets`));let B=g.querySelector(`#pg-retry`);B?.addEventListener(`click`,()=>{B.disabled=!0,h.startMatch(v.game,`campaign`).finally(()=>{B.disabled=!1})});let V=s(`#pg-rematch`);V.addEventListener(`click`,()=>{if(v.mode===`multiplayer`){h.navigate(`multiplayer`);return}let e=S||v.game.presetId?v.game:{...v.game,seed:(v.game.seed+7919)%99999999};V.disabled=!0,h.startMatch(e,v.mode===`campaign`?`campaign`:`skirmish`).finally(()=>{V.disabled=!1})}),s(`#pg-menu`).addEventListener(`click`,()=>void h.navigate(`menu`));let H=null,U=()=>{H!==null&&window.clearTimeout(H),H=window.setTimeout(()=>{H=null,I()},90)};return window.addEventListener(`resize`,U),I(),x?t.victory():t.defeat(),()=>{z?.(),H!==null&&window.clearTimeout(H),window.removeEventListener(`resize`,U)}}export{h as mountPostgame};

@@ -1,33 +1,17 @@
 # Battle for Eranthir
 
-**[Play in your browser](https://erago-entertainment.github.io/Battle-for-Eranthir/)**
+[Play in your browser](https://erago-entertainment.github.io/Battle-for-Eranthir/) · **Still in alpha and far from ready. The campaign is a placeholder.**
 
-Battle for Eranthir is a 3D real-time strategy game set in a world I originally planned for a book. You can choose from seven factions, build a stronghold and lead armies on land, at sea and in the air.
+I wanted to make an RTS because I just really like RTS games. AoE II, III and IV, BAR, Supreme Commander, Cossacks, American Conquest, Battle for Middle-earth, Warcraft III, StarCraft II, The Settlers, No Man’s Land… the list goes on.
 
-> **Still in alpha.** The game is far from ready, and the current campaign is a placeholder. If you're here to try it out, I'd start with a skirmish against the AI.
+I wanted my favourite parts of those games in my own world, so I asked AI to make it. I liked the resource system and unit controls in Battle for Middle-earth II, the building and naval battles in AoE II, the formations in Cossacks and the UI, cartoonish look and heroes in Warcraft III. I also wanted to rotate buildings like in The Settlers VI.
 
-## The book I never really wrote
+I started with DeepSeek V4.1 Flash and GLM 5.3 Flash. GPT-6.3 Astra finally made decent enough 3D models that I felt the game was worth putting on a website.
 
-I started planning the world of Eranthir more than five years ago. I had a book in mind, but I kept finding things I wanted to figure out about the world. As for the book itself, I wrote fewer than 20 pages.
+I started planning Eranthir over five years ago for a book I never really wrote. I got less than 20 pages in.
 
-One of the things I like about turning Eranthir into a strategy game is that I get to answer some very specific questions about the people who live there. What does a Chsai settlement look like? How do they move an army across the map? And where exactly do you put a cannon on a flying machine?
+It all started with the Forlorn. What if the undead didn’t lose hope or turn evil? What if their faith in God kept them going?
 
-Apparently, under the fuselage.
+Some undead are evil or mindless, but most are just people who fell victim to the plague. Thanks to the Holy Light (God) and Sigismund Lothringen rallying the troops, they kept their humanity. I’d already named them the Forlorn by then and never bothered changing it.
 
-## How the game came together
-
-I started working on the game with DeepSeek V4.1 Flash and GLM 5.3 Flash. Getting the 3D models to look decent took a while. The turning point for me was GPT-6.3 Astra. Once it started making decent 3D models, I could finally look at the buildings and units on the battlefield and think, “This is worth putting on a website.”
-
-So here it is, rough edges and all. I still haven't finished the book, but you can play a battle in its world.
-
-## Playing the alpha
-
-- **Skirmish** is the best place to try the factions, recruit heroes and see how their armies play.
-- **Multiplayer** uses peer-to-peer connections. If a signaling server is unavailable, you can exchange connection details manually.
-- **Options → Interface** lets you adjust the UI scale and text size separately.
-
-If something breaks, [open an issue](https://github.com/Erago-Entertainment/Battle-for-Eranthir/issues) with your browser, the faction you were playing and what happened. Steps to reproduce the problem are especially helpful.
-
-## Credits
-
-Built with TypeScript, Three.js and Vite. The in-game Credits list the AI contributors, libraries and tools used to make the game. This repository contains the playable browser build and [third-party license notices](./THIRD-PARTY-NOTICES.txt).
+World of Warcraft, Narnia, The Lord of the Rings, manga and anime all inspired Eranthir. I’ve forgotten which manga gave me the idea for a civilised Orc society inspired by ancient Greece. The Elfa ride feathered dinosaurs because I really liked playing ARK at the time.

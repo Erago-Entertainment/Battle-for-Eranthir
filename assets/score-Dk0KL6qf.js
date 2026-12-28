@@ -1,0 +1,1 @@
+import{s as e}from"./types-Cpkhql5d.js";function t(t){return Math.round(e.reduce((e,n)=>e+(t[`${n}Gathered`]??0),0)*.15+t.unitsKilled*24+t.unitsTrained*12+t.buildingsBuilt*55+t.upgradesResearched*120+t.heroesLeveled*80+t.damageDealt*.08)}export{t};

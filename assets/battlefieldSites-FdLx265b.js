@@ -1,0 +1,1 @@
+import{v as e,y as t}from"./factions-CgHR5tIp.js";function n(e){return e.kind===`resource`&&(e.defId===`control_point`||t(e.defId)!==void 0)}function r(n){let r=n.kind===`resource`?t(n.defId):void 0;return r&&e[r].unitId}function i(e){let n=t(e);return n?`mercenary.${n}.site`:`battalions.controlPoint`}export{r as n,i as r,n as t};

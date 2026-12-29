@@ -1,0 +1,1 @@
+import{ar as e}from"./index-Cif0HNhN.js";import{n as t}from"./types-C1JTozoN.js";function n(t){return t?e(`matchRules.minutes`,{minutes:t}):e(`common.off`)}function r(e){return t.map(t=>`<option value="${t}" ${t===e?`selected`:``}>${n(t)}</option>`).join(``)}export{r as n,n as t};
